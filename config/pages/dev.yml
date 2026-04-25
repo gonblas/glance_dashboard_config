@@ -6,11 +6,16 @@
       style: horizontal-cards
       collapse-after: 7
       channels:
-        - UCXuqSBlHAE6Xw-yeJA0Tunw # Linus Tech Tips
-        - UCR-DXc1voovS8nhAvccRZhg # Jeff Geerling
+        - UCdngmbVKX1Tgre699-XLlUA # TechWorld with Nana
+        - UCZgt6AzoyjslHTC9dz0UoTw # ByteByteGo
+        - UCbRP3c757lWg9M-U7TyEkXA # Theo - t3․gg
         - UCsBjURrPoezykLs9EqgamOA # Fireship
-        - UCBJycsmduvYEL83R_U4JriQ # Marques Brownlee
-        - UCHnyfMqiRRG1u-2MsSQLbXA # Veritasium
+        - UC8ENHE5xdFSwx71u3fDH5Xw # ThePrimeagen
+        - UCrBzBOMcUVV8ryyAU_c6P5g # Pelado Nerd
+        - UC2WHjPDvbE6O328n17ZGcfg # ForrestKnight
+        - UCfz8x0lVzJpb_dgWm9kPVrw # DevOps & AI Toolkit
+        - UCeLvlbC754U6FyFQbKc0UnQ # Anton Putra
+        - UCWQaM7SpSECp9FELz-cHzuQ # Dreams of Code
   columns:
     # Columna small izquierda: News & Feeds
     - size: full

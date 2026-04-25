@@ -11,22 +11,3 @@ services:
     ports:
       - 8080:8080
     env_file: .env
-    depends_on:
-      - speedtest
-
-  speedtest:
-    container_name: speedtest-runner
-    image: python:3.11-alpine
-    restart: unless-stopped
-    volumes:
-      - ./speedtest:/speedtest
-    working_dir: /speedtest
-    entrypoint: /bin/sh
-    command:
-      - -c
-      - |
-        pip install speedtest-cli >/dev/null 2>&1
-        while true; do
-          python3 /speedtest/run_speedtest.py
-          sleep 1800
-        done
