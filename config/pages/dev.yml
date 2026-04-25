@@ -1,0 +1,104 @@
+- name: Dev
+  slug: dev
+  head-widgets:
+    - type: videos
+      title: Tech YouTubers
+      style: horizontal-cards
+      collapse-after: 7
+      channels:
+        - UCXuqSBlHAE6Xw-yeJA0Tunw # Linus Tech Tips
+        - UCR-DXc1voovS8nhAvccRZhg # Jeff Geerling
+        - UCsBjURrPoezykLs9EqgamOA # Fireship
+        - UCBJycsmduvYEL83R_U4JriQ # Marques Brownlee
+        - UCHnyfMqiRRG1u-2MsSQLbXA # Veritasium
+  columns:
+    # Columna small izquierda: News & Feeds
+    - size: full
+      widgets:
+        - type: group
+          widgets:
+            - type: hacker-news
+              limit: 10
+              sort-by: best
+              extra-sort-by: engagement
+              collapse-after: 4
+              cache: 30m
+            - type: lobsters
+              sort-by: best
+              extra-sort-by: engagement
+              limit: 10
+              collapse-after: 4
+              cache: 30m
+        - type: rss
+          title: Dev & Tech News
+          style: vertical-list
+          limit: 12
+          collapse-after: 3
+          feeds:
+            - url: https://dev.to/feed
+              title: Dev.to
+            - url: https://feeds.arstechnica.com/arstechnica/index
+              title: Ars Technica
+          cache: 30m
+        - type: rss
+          title: AI & ML
+          style: vertical-list
+          limit: 10
+          collapse-after: 3
+          feeds:
+            - url: https://www.infoq.com/feed
+              title: InfoQ
+            - url: https://github.blog/feed/
+              title: GitHub Blog
+          cache: 2h
+    # Columna full centro: Reddit Communities
+    - size: full
+      widgets:
+        - type: group
+          title: Reddit Communities
+          define: &shared-properties
+            type: reddit
+            show-thumbnails: true
+            limit: 16
+            collapse-after: 10
+            sort-by: hot
+            cache: 30m
+          widgets:
+            - subreddit: devsarg
+              <<: *shared-properties
+            - subreddit: technology
+              <<: *shared-properties
+            - subreddit: selfhosted
+              <<: *shared-properties
+            - subreddit: HomeNetworking
+              <<: *shared-properties
+            - subreddit: homelab
+              <<: *shared-properties
+            - subreddit: linux
+              <<: *shared-properties
+            - subreddit: devops
+              <<: *shared-properties
+            - subreddit: sysadmin
+              <<: *shared-properties
+            - subreddit: unixporn
+              <<: *shared-properties
+            - subreddit: programming
+              <<: *shared-properties
+    # Columna small derecha: Trending Repos
+    - size: small
+      widgets:
+        - $include: ../widgets/trending-repos.yml
+        - type: rss
+          title: Dev Trending
+          style: vertical-list
+          feeds:
+            - url: https://tldr.tech/api/rss/tech         # Newsletter TLDR - muy popular
+              title: TLDR Tech
+            - url: https://bytes.dev/rss.xml              # JS/TS news
+              title: Bytes.dev
+            - url: https://changelog.com/feed             # Podcast/blog dev muy seguido
+              title: Changelog
+            - url: https://thenewstack.io/feed/           # Cloud/DevOps news
+              title: The New Stack
+            - url: https://newsletter.pragmaticengineer.com/feed  # Pragmatic Engineer
+              title: Pragmatic Engineer

@@ -1,0 +1,105 @@
+- name: Home
+  # Optionally, if you only have a single page you can hide the desktop navigation for a cleaner look
+  # hide-desktop-navigation: true
+  columns:
+    - size: small
+      widgets:
+        - type: calendar
+          first-day-of-week: monday
+
+        - type: rss
+          title: World News
+          style: horizontal-cards
+          limit: 12
+          collapse-after: 3
+          feeds:
+            - url: https://feeds.bbci.co.uk/news/world/rss.xml
+              title: BBC World
+            - url: https://rss.nytimes.com/services/xml/rss/nyt/World.xml
+              title: NYT World
+            - url: https://www.theguardian.com/world/rss
+              title: The Guardian
+
+        - type: rss
+          title: Science & Space
+          style: vertical-list
+          collapse-after: 4
+          feeds:
+            - url: https://www.nasa.gov/rss/dyn/breaking_news.rss
+              title: NASA
+            - url: https://www.newscientist.com/feed/home/
+              title: New Scientist
+            - url: https://spacenews.com/feed/
+              title: SpaceNews
+            - url: https://www.sciencedaily.com/rss/top/science.xml
+              title: Science Daily
+
+    - size: full
+      widgets:
+        - type: group
+          widgets:
+            - type: hacker-news
+            - type: lobsters
+
+        - type: videos
+          channels:
+            - UCwGX2cE21VPBEJ49hcprP9w # Suprapixel
+            - UC8ENHE5xdFSwx71u3fDH5Xw # ThePrimeagen
+            - UCdC0An4ZPNr_YiFiYoVbwaw # Daily Dose Of Internet
+            - UCBYyJBCtCvgqA4NwtoPMwpQ # The Wild Project
+            - UC6nSFpj9HTCZ5t-N3Rm3-HA # Vsauce
+            - UCx-PpwbajI5ToAY0WwJO2Kg # PortalRunner
+            - UCHnyfMqiRRG1u-2MsSQLbXA # Veritasium
+            - UCXuqSBlHAE6Xw-yeJA0Tunw # Linus Tech Tips
+            - UCxqAWLTk1CmBvZFPzeZMd9A # Domain of Science
+            - UCdM0LgFN54j-pRL-P0Ea_lg # LearnThatStack
+            - UCR1IuLEqb6UEA_zQ81kwXfg # Real Engineering
+            - UCOTko-zmnQTcOxSRdg5_uOQ # Dot CSV Lab
+            - UCsBjURrPoezykLs9EqgamOA # Fireship
+            - UCR-DXc1voovS8nhAvccRZhg # Jeff Geerling
+            - UCBJycsmduvYEL83R_U4JriQ # Marques Brownlee
+
+        - type: group
+          widgets:
+            - type: reddit
+              subreddit: worldnews
+              show-thumbnails: true
+            - type: reddit
+              subreddit: news
+              show-thumbnails: true
+            - type: reddit
+              subreddit: news
+              show-thumbnails: true
+
+    - size: small
+      widgets:
+        - type: weather
+          location: Buenos Aires, Argentina
+          units: metric # alternatively "imperial"
+          hour-format: 24h # alternatively "24h"
+          # Optionally hide the location from being displayed in the widget
+          # hide-location: true
+
+        - type: rss
+          title: Sports
+          style: vertical-list
+          collapse-after: 4
+          feeds:
+            - url: https://www.espn.com/espn/rss/news
+              title: ESPN
+            - url: https://feeds.bbci.co.uk/sport/rss.xml
+              title: BBC Sport
+            - url: https://www.tycsports.com/rss.xml
+              title: TyC Sports   # para fútbol arg
+            - url: https://www.ole.com.ar/rss/ultimas-noticias/
+              title: Olé
+
+        - type: releases
+          cache: 1d
+          # Without authentication the Github API allows for up to 60 requests per hour. You can create a
+          # read-only token from your Github account settings and use it here to increase the limit.
+          # token: ...
+          repositories:
+            - go-gitea/gitea
+            - immich-app/immich
+            - syncthing/syncthing
